@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.git/
+data/
+epub/
+node_modules/
+scripts/
+.claude/

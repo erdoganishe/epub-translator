@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.claude/
+
+# source books and generated runtime data (uploads, translations, exports) -
+# regenerable, potentially copyrighted, and can grow large
+epub/
+data/
+*.epub
+
+# future frontend
+node_modules/
+
+.env

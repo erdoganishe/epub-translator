@@ -1,0 +1,20 @@
+version: '3'
+
+tasks:
+  dev:start:
+    desc: Start the dev stack (Postgres + backend) in the background
+    cmds:
+      - docker compose up -d
+
+  dev:rebuild:
+    desc: Rebuild the backend image and restart the stack
+    cmds:
+      - docker compose up -d --build
+
+  dev:clean:
+    desc: >
+      Stop the stack and remove containers, network, and the Postgres volume
+      (wipes the DB-backed glossary). Does NOT touch ./data or ./epub on the
+      host - translated chapters and uploaded books are untouched.
+    cmds:
+      - docker compose down -v --remove-orphans

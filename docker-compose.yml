@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: epub_translator
+      POSTGRES_USER: epub_translator
+      POSTGRES_PASSWORD: epub_translator
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U epub_translator -d epub_translator"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://epub_translator:epub_translator@db:5432/epub_translator
+      # LM Studio runs natively on the host (needs Metal GPU access), not in a container
+      LM_STUDIO_URL: http://host.docker.internal:1234/v1/chat/completions
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # no-op on Docker Desktop, needed on Linux
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./epub:/app/epub
+
+volumes:
+  pgdata:

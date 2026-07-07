@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EPUB Translator</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="logo">📖</span>
+      <div>
+        <h1>EPUB Translator</h1>
+        <p class="subtitle">Translate large EPUBs locally with LM Studio</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="upload-section">
+      <h2>Upload a book</h2>
+      <div class="row">
+        <input type="file" id="file-input" accept=".epub" />
+        <button id="upload-btn" class="btn btn-primary">Upload</button>
+        <span id="upload-status" class="status-text"></span>
+      </div>
+    </section>
+
+    <section class="card" id="books-section">
+      <h2>Your books</h2>
+      <ul id="book-list" class="book-list"></ul>
+    </section>
+
+    <section class="card hidden" id="book-workspace">
+      <div class="workspace-header">
+        <div>
+          <h2 id="book-title"></h2>
+          <p id="book-summary" class="subtitle"></p>
+        </div>
+        <label class="lang-picker">
+          Language
+          <select id="lang-select">
+            <option value="ru">Russian</option>
+            <option value="uk">Ukrainian</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="panel">
+        <h3>Translate</h3>
+        <div class="row">
+          <button id="translate-all-btn" class="btn btn-primary">Translate all remaining chapters</button>
+        </div>
+
+        <div class="inline-form">
+          <label>From <input type="number" id="range-start" min="0" placeholder="index" /></label>
+          <label>To <input type="number" id="range-end" min="0" placeholder="index" /></label>
+          <button id="translate-range-btn" class="btn">Translate range</button>
+        </div>
+
+        <div id="job-progress-wrap" class="progress-wrap hidden">
+          <div class="progress-bar"><div id="job-progress-fill" class="progress-fill"></div></div>
+          <span id="job-progress-text" class="status-text"></span>
+        </div>
+
+        <details class="single-chapter">
+          <summary>Translate a single chapter (for testing)</summary>
+          <div class="inline-form">
+            <label>Chapter index <input type="number" id="single-chapter-index" min="0" /></label>
+            <button id="translate-one-btn" class="btn">Translate this chapter</button>
+          </div>
+          <pre id="single-chapter-result"></pre>
+        </details>
+      </div>
+
+      <div class="panel">
+        <h3>Export</h3>
+        <label class="checkbox-row">
+          <input type="checkbox" id="only-translated-checkbox" />
+          Only include translated chapters (small file)
+        </label>
+        <div class="row">
+          <button id="export-btn" class="btn btn-primary">Build &amp; download EPUB</button>
+          <span id="export-status" class="status-text"></span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Glossary</h3>
+        <div class="inline-form">
+          <input type="text" id="new-term" placeholder="term" />
+          <input type="text" id="new-ru" placeholder="ru" />
+          <input type="text" id="new-uk" placeholder="uk" />
+          <button id="add-term-btn" class="btn btn-primary">Add / update</button>
+        </div>
+        <input type="text" id="glossary-filter" class="search-input" placeholder="🔎 filter terms..." />
+        <div class="table-scroll">
+          <table id="glossary-table">
+            <thead>
+              <tr><th>Term</th><th>RU</th><th>UK</th><th></th></tr>
+            </thead>
+            <tbody id="glossary-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
